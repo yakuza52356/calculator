@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Telegram Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 30px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    input, select, button {
+      font-size: 1.2rem;
+      padding: 10px;
+      margin: 10px;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 1.5rem;
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Calculator</h1>
+
+  <input type="number" id="num1" placeholder="First number">
+  <select id="operator">
+    <option value="+">+</option>
+    <option value="-">−</option>
+    <option value="*">×</option>
+    <option value="/">÷</option>
+  </select>
+  <input type="number" id="num2" placeholder="Second number">
+
+  <br>
+  <button onclick="calculate()">Calculate</button>
+
+  <div id="result"></div>
+
+  <script>
+    function calculate() {
+      const a = parseFloat(document.getElementById("num1").value);
+      const b = parseFloat(document.getElementById("num2").value);
+      const op = document.getElementById("operator").value;
+      let res = '';
+
+      if (isNaN(a) || isNaN(b)) {
+        res = "Please enter valid numbers.";
+      } else {
+        switch (op) {
+          case '+': res = a + b; break;
+          case '-': res = a - b; break;
+          case '*': res = a * b; break;
+          case '/':
+            if (b === 0) {
+              res = "Division by zero!";
+            } else {
+              res = a / b;
+            }
+            break;
+          default:
+            res = "Unknown operation.";
+        }
+      }
+
+      document.getElementById("result").innerText = `Result: ${res}`;
+    }
+  </script>
+</body>
+</html>
